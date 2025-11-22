@@ -2,7 +2,7 @@
 #define DYNAMIC_ARRAY_H
 
 #include <memory_resource>
-#include <iterator>
+#include "iterator.h"
 #include <stdexcept>
 #include <utility>
 
@@ -36,8 +36,8 @@ public:
 
     size_t size() const { return m_size; }
     
-    Iterator begin() { return Iterator(m_data); }
-    Iterator end() { return Iterator(m_data + m_size); }
+    Iterator<T> begin() { return Iterator<T>(m_data); }
+    Iterator<T> end() { return Iterator<T>(m_data + m_size); }
 
     void clear() {
         for (size_t i = 0; i < m_size; ++i) {

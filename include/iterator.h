@@ -1,6 +1,5 @@
+#pragma once
 #include <cstddef>
-#include <iterator>
-
 
 template <typename T>
 class Iterator {
@@ -26,10 +25,10 @@ class Iterator {
             return *this; 
         }
 
-        bool operator== (const Iterator& a, const Iterator& b) {
+        friend bool operator== (const Iterator& a, const Iterator& b) {
             return a.m_ptr == b.m_ptr; 
         };
-        bool operator!= (const Iterator& a, const Iterator& b){
+        friend bool operator!= (const Iterator& a, const Iterator& b){
             return a.m_ptr != b.m_ptr;
         }
 

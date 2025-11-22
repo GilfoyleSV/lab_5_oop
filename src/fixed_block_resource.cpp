@@ -2,9 +2,7 @@
 #include <algorithm>
 #include <stdexcept>
 
-CustomMemoryResource::CustomMemoryResource(size_t size) 
-    : m_total_size(size) 
-{
+CustomMemoryResource::CustomMemoryResource(size_t size) : m_total_size(size){
     m_memory_start = new char[size];
     
     m_blocks.push_back({ m_memory_start, size, true });

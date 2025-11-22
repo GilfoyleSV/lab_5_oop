@@ -4,17 +4,13 @@ project(PmrContainerProject)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Подключаем директорию include
 include_directories(include)
 
-# Создаем библиотеку для Memory Resource (чтобы переиспользовать в тестах и main)
-add_library(core_lib src/FixedBlockResource.cpp)
+add_library(core_lib src/fixed_block_resource.cpp)
 
-# Основное приложение
 add_executable(demo_app src/main.cpp)
 target_link_libraries(demo_app core_lib)
 
-# --- Google Test ---
 include(FetchContent)
 FetchContent_Declare(
   googletest
